@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90">
+  <circle cx="46" cy="32" r="26" fill="#ffdc94"/>
+  <rect x="24" y="18" width="62" height="45" rx="5" fill="#2b2640"/>
+  <rect x="28.5" y="22.5" width="53" height="36" rx="2" fill="#6b73f0"/>
+  <rect x="35" y="42" width="6" height="11" rx="2" fill="#fff"/>
+  <rect x="45" y="36" width="6" height="17" rx="2" fill="#ffb43a"/>
+  <rect x="55" y="30" width="6" height="23" rx="2" fill="#ff8fc7"/>
+  <circle cx="72" cy="33" r="4.5" fill="none" stroke="#fff" stroke-width="2.5"/>
+  <path d="M14 66h82l-4 7a4 4 0 0 1-3 2H21a4 4 0 0 1-3-2Z" fill="#4a4368"/>
+  <path d="M46 66h18l-2 3H48Z" fill="#2b2640"/>
+  <path d="M103 58h3a5 5 0 0 1 0 10h-3" fill="none" stroke="#e2563f" stroke-width="3"/>
+  <path d="M87 54h17v15a6 6 0 0 1-6 6h-5a6 6 0 0 1-6-6Z" fill="#ff7a59"/>
+  <path d="M92 48c-2-3 2-4 0-8M99 48c-2-3 2-4 0-8" fill="none" stroke="#b9a98d" stroke-width="2" stroke-linecap="round"/>
+  <path fill="#ffb43a" d="M0-6 1.6-1.6 6 0 1.6 1.6 0 6-1.6 1.6-6 0-1.6-1.6Z" transform="translate(98 22)"/>
+</svg>

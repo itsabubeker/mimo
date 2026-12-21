@@ -1,0 +1,144 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { supabase } from './supabase'
+
+export type Habit = {
+  id: string
+  name: string
+  details: string | null
+  unit: string
+  target: number
+  unit_size: number
+  min_amount: number
+  blocked_by_habit_id: string | null
+}
+
+export type Log = {
+  id: string
+  habit_id: string
+  date: string
+  amount: number
+  earned: number
+  points: number
+  created_at: string
+}
+
+export type Reward = { id: string; name: string; unit: string | null; cost: number }
+export type WeekProgress = { habit_id: string; days_done: number; days_target: number }
+/** The overall streak has no habit. */
+export type Streak = { habit_id: string | null; period: 'day' | 'week'; streak: number }
+/** Empty means the day is still ahead, or before the first log. */
+export type DayStatus = 'done' | 'rest' | 'miss' | 'pending' | 'empty'
+
+function addDays(date: string, days: number) {
+  const day = new Date(`${date}T00:00:00Z`)
+  day.setUTCDate(day.getUTCDate() + days)
+  return day.toISOString().slice(0, 10)
+}
+
+/** The 7 days of the date's week, from Monday. */
+function weekOf(date: string) {
+  const daysSinceMonday = (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7
+  return Array.from({ length: 7 }, (_, i) => addDays(date, i - daysSinceMonday))
+}
+
+async function fetchToday() {
+  // The server decides what day it is, because a day ends at 4 am.
+  const { data: today } = await supabase.rpc('get_today').throwOnError()
+  const yesterday = addDays(today, -1)
+
+  const [
+    habits,
+    logs,
+    balance,
+    settings,
+    rewards,
+    weekDays,
+    weekProgress,
+    streaks,
+    bonusWeek,
+  ] = await Promise.all([
+    supabase
+      .from('habits')
+      .select(
+        'id, name, details, unit, target, unit_size, min_amount, blocked_by_habit_id',
+      )
+      .eq('archived', false)
+      .order('sort_order')
+      .order('created_at')
+      .throwOnError(),
+    supabase
+      .from('logs')
+      .select('id, habit_id, date, amount, earned, points, created_at')
+      .eq('deleted', false)
+      .in('date', [today, yesterday])
+      .order('created_at', { ascending: false })
+      .throwOnError(),
+    supabase.rpc('get_balance').throwOnError(),
+    supabase
+      .from('settings')
+      .select('balance_cap, weekly_bonus_reward_id, weekly_bonus_quantity')
+      .single()
+      .throwOnError(),
+    supabase
+      .from('rewards')
+      .select('id, name, unit, cost')
+      .eq('archived', false)
+      .order('sort_order')
+      .order('created_at')
+      .throwOnError(),
+    supabase.rpc('get_week_days').throwOnError(),
+    supabase.rpc('get_week_progress').throwOnError(),
+    supabase.rpc('get_streaks').throwOnError(),
+    supabase.rpc('get_claimable_bonus_week').throwOnError(),
+  ])
+
+  const statuses = weekDays.data as { day: string; status: DayStatus }[]
+  const bonusReward = (rewards.data as Reward[]).find(
+    (reward) => reward.id === settings.data.weekly_bonus_reward_id,
+  )
+  const quantity = settings.data.weekly_bonus_quantity as number
+
+  return {
+    today: today as string,
+    yesterday,
+    habits: habits.data as Habit[],
+    logs: logs.data as Log[],
+    balance: balance.data as number,
+    balanceCap: settings.data.balance_cap as number,
+    rewards: rewards.data as Reward[],
+    week: weekOf(today).map((day) => ({
+      day,
+      status: statuses.find((row) => row.day === day)?.status ?? ('empty' as const),
+    })),
+    weekProgress: weekProgress.data as WeekProgress[],
+    streaks: streaks.data as Streak[],
+    bonusReady: bonusWeek.data !== null,
+    bonusPrize:
+      bonusReward &&
+      `${quantity} ${bonusReward.unit ? `${bonusReward.unit} of` : '×'} ${bonusReward.name}`,
+  }
+}
+
+export function useToday() {
+  return useQuery({ queryKey: ['today'], queryFn: fetchToday })
+}
+
+export type LogAction = { type: 'log'; amount: number } | { type: 'undo' }
+
+/** Logs a habit or undoes its latest log. Stays pending until the screen's data is fresh. */
+export function useLogAction(habitId: string, date: string) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (action: LogAction) => {
+      const target = { p_habit_id: habitId, p_date: date }
+      if (action.type === 'undo') {
+        await supabase.rpc('undo_log', target).throwOnError()
+      } else {
+        await supabase
+          .rpc('log_habit', { ...target, p_amount: action.amount })
+          .throwOnError()
+      }
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['today'] }),
+  })
+}

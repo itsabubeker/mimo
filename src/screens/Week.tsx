@@ -1,3 +1,3 @@
 export function Week() {
-  return <h1 className="text-2xl font-semibold">Week</h1>
+  return <h1 className="text-3xl">Week</h1>
 }

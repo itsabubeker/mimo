@@ -15,7 +15,7 @@
 ## Create the database
 
 1. In the Supabase dashboard, open **SQL Editor**.
-2. Paste in all of `supabase/migrations/20261221000000_init.sql` and run it once.
+2. Run each file in `supabase/migrations/` once, oldest first: paste in the whole file and run it.
 
 For later changes, add a new file to `supabase/migrations/` and run only that file. Don't edit a file that has already been run.
 

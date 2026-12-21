@@ -9,6 +9,7 @@ A habit tracker for one person, used on a phone and a PC. Habits earn points, an
 - **Balance** is points logged minus points spent. It's computed, never stored.
 - **Balance cap** is 15. Points that don't fit when you log are lost.
 - **Points** come from a day's total, so two 1-hour work logs earn the 2-hour point.
+- **Habits** are done and logged on their own. Combining two gives nothing extra.
 - **A day** ends at 4 am. You can log for today or yesterday.
 - **Minimum day** is 5 min of meditation, 1 speaking block and 2 hrs of work.
 - **Rest day:** one day a week counts without work. It's used automatically on the first day that needs it.
@@ -18,6 +19,18 @@ A habit tracker for one person, used on a phone and a PC. Habits earn points, an
 - **Changing a rule** never changes points already earned, but it does recalculate past streaks.
 
 All of these numbers are stored in the database.
+
+## Look
+
+Clean and friendly: white cards with pastel areas and flat illustrations, on a light page. Colors, the font, animations and the `btn`, `field` and `checkbox` styles are in `src/index.css`.
+
+- The page has a small, pale doodle pattern and pastel areas have white confetti. The fox is the mascot and logo. No butterflies.
+- Text is `ink`, or `muted` for secondary text. Never put colored or light grey text on a pastel.
+- A habit's or reward's illustration and colors come from its name, in `src/lib/habitStyle.ts` and `src/lib/rewardStyle.ts`. Illustrations are SVG files in `src/assets/`.
+- Main buttons are black pills and secondary ones are light grey. Use the `Button` component, which also shows loading and success. Keep text small and medium weight.
+- Progress bars are split into sections, like one per block or day (`Meter`).
+- Motion is short and only answers an action or a change. Anything that moves uses `motion-safe:`.
+- PCs get the full width with an icon rail. Phones get one column and a floating bar.
 
 ## Decisions
 

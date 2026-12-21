@@ -1,6 +1,8 @@
 import type { User } from '@supabase/supabase-js'
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { type CSSProperties, useState } from 'react'
+import { Icon, type IconName } from './components/Icon'
+import { LoadError } from './components/LoadError'
 import { supabase } from './lib/supabase'
 import { Rewards } from './screens/Rewards'
 import { Settings } from './screens/Settings'
@@ -8,6 +10,47 @@ import { Today } from './screens/Today'
 import { Week } from './screens/Week'
 
 const TABS = ['Today', 'Rewards', 'Week', 'Settings'] as const
+
+const TAB_ICONS: Record<(typeof TABS)[number], IconName> = {
+  Today: 'today',
+  Rewards: 'rewards',
+  Week: 'week',
+  Settings: 'settings',
+}
+
+// The size and steps must match the tab buttons.
+const DROP =
+  'absolute inset-y-1.5 left-1.5 w-[calc((100%-0.75rem)/4)] translate-x-[calc(var(--tab)*100%)] rounded-full bg-white ease-[cubic-bezier(0.3,0.8,0.3,1)] motion-safe:transition-transform md:inset-y-auto md:top-1.5 md:size-10 md:translate-x-0 md:translate-y-[calc(var(--tab)*3rem)]'
+
+/**
+ * Flows to the open tab, set by --tab. A smaller drop trails behind the main one, and
+ * the filter joins them like liquid while they're close. At rest it hides under the main one.
+ */
+function LiquidHighlight() {
+  return (
+    <>
+      <svg aria-hidden className="absolute size-0">
+        <filter id="liquid" colorInterpolationFilters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+          {/* Sharpens the blur back into an edge, which leaves a neck between the drops. */}
+          <feColorMatrix
+            in="blur"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9.5"
+            result="joined"
+          />
+          <feMerge>
+            <feMergeNode in="joined" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </svg>
+      <span aria-hidden className="absolute inset-0" style={{ filter: 'url(#liquid)' }}>
+        <span className={`${DROP} scale-75 duration-600`} />
+        <span className={`${DROP} duration-350`} />
+      </span>
+    </>
+  )
+}
 
 export function Home({ user }: { user: User }) {
   const [tab, setTab] = useState<(typeof TABS)[number]>('Today')
@@ -25,48 +68,53 @@ export function Home({ user }: { user: User }) {
     },
   })
 
+  // Google provides the name.
+  const name = (user.user_metadata.full_name as string | undefined)?.split(' ')[0]
+
   return (
-    <>
-      <main className="mx-auto max-w-xl p-4 pb-28">
+    <div className="mx-auto max-w-[112rem] md:flex md:gap-7 md:p-6">
+      {/* A floating bar on phones, an icon rail on anything wider. */}
+      <div className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-10 md:sticky md:inset-x-auto md:top-6 md:bottom-auto md:shrink-0 md:space-y-6 md:self-start">
+        <img src="/favicon.svg" alt="Metanoia" className="hidden size-13 md:block" />
+        <nav
+          style={{ '--tab': TABS.indexOf(tab) } as CSSProperties}
+          className="relative flex rounded-full bg-ink p-1.5 shadow-lg md:w-13 md:flex-col md:gap-2 md:shadow-none"
+        >
+          <LiquidHighlight />
+          {TABS.map((option) => (
+            <button
+              key={option}
+              type="button"
+              onClick={() => setTab(option)}
+              aria-current={tab === option ? 'page' : undefined}
+              title={option}
+              className={`group relative flex flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-xs transition-colors duration-250 focus-visible:outline-white md:size-10 md:flex-none md:justify-center md:py-0 ${tab === option ? 'text-ink' : 'text-white hover:bg-white/15'}`}
+            >
+              <Icon name={TAB_ICONS[option]} className="size-5 transition-transform motion-safe:group-active:scale-85" />
+              <span className="md:sr-only">{option}</span>
+            </button>
+          ))}
+        </nav>
+      </div>
+
+      <main className="min-w-0 flex-1 p-4 pb-32 md:p-0">
         {tab === 'Settings' ? (
           <Settings email={user.email} />
         ) : setup.isError ? (
-          <div role="alert" className="space-y-4">
-            <p className="text-red-400">Couldn't load your account: {setup.error.message}</p>
-            <button
-              type="button"
-              onClick={() => setup.refetch()}
-              className="rounded-lg border border-neutral-700 px-4 py-2 hover:bg-neutral-900"
-            >
-              Try again
-            </button>
-          </div>
+          <LoadError
+            message={`Couldn't load your account: ${setup.error.message}`}
+            onRetry={setup.refetch}
+          />
         ) : setup.isPending ? (
-          <p className="text-neutral-400">Loading…</p>
+          <p className="text-muted">Loading…</p>
         ) : tab === 'Today' ? (
-          <Today />
+          <Today name={name} />
         ) : tab === 'Rewards' ? (
           <Rewards />
         ) : (
           <Week />
         )}
       </main>
-
-      <nav className="fixed inset-x-0 bottom-0 border-t border-neutral-800 bg-neutral-950 pb-[env(safe-area-inset-bottom)]">
-        <div className="mx-auto flex max-w-xl">
-          {TABS.map((name) => (
-            <button
-              key={name}
-              type="button"
-              onClick={() => setTab(name)}
-              aria-current={tab === name ? 'page' : undefined}
-              className={`flex-1 py-4 text-sm ${tab === name ? 'font-semibold text-neutral-100' : 'text-neutral-400'}`}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-      </nav>
-    </>
+    </div>
   )
 }

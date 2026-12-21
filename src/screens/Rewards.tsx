@@ -1,3 +1,3 @@
 export function Rewards() {
-  return <h1 className="text-2xl font-semibold">Rewards</h1>
+  return <h1 className="text-3xl">Rewards</h1>
 }

@@ -99,12 +99,12 @@ test('seeding twice creates the defaults once', async () => {
   expect(await value('select count(*)::int from rewards')).toBe(3)
 })
 
-test('a perfect gym day earns exactly 15', async () => {
+test('a perfect gym day earns 14', async () => {
   await log('Meditation', 10)
   for (let i = 0; i < 4; i++) await log('English speaking')
   await log('Work', 10)
-  await log('Gym', 1, { bonus: true })
-  expect(await balance()).toBe(15)
+  await log('Gym')
+  expect(await balance()).toBe(14)
 })
 
 test("points come from the day's total, up to the daily maximum", async () => {
@@ -131,11 +131,9 @@ test('points over the balance cap are lost, not hidden', async () => {
   expect(await balance()).toBe(2)
 })
 
-test('the gym bonus counts once and needs the session', async () => {
-  await expect(log('Gym', 0.5, { bonus: true })).rejects.toThrow('Finish the habit')
-  expect((await log('Gym', 1, { bonus: true })).earned).toBe(5)
-  await expect(log('Gym', 1, { bonus: true })).rejects.toThrow('already logged')
-  await expect(log('Work', 2, { bonus: true })).rejects.toThrow('no bonus')
+test('gym has no bonus for combining it with another habit', async () => {
+  await expect(log('Gym', 1, { bonus: true })).rejects.toThrow('no bonus')
+  expect((await log('Gym')).earned).toBe(4)
 })
 
 test('stretching earns nothing on a gym day', async () => {
@@ -164,11 +162,11 @@ test('only today and yesterday can be logged', async () => {
 test('redeeming needs enough points and respects the daily cap', async () => {
   await expect(redeem('Clash Royale match')).rejects.toThrow('Not enough points')
   await log('Work', 10)
-  await log('Gym', 1, { bonus: true })
+  await log('Gym')
   await log('English speaking', 4)
   await expect(redeem('Factorio', 3)).rejects.toThrow('Daily limit')
   expect((await redeem('Factorio', 2)).cost).toBe(8)
-  expect(await balance()).toBe(6)
+  expect(await balance()).toBe(5)
   await expect(redeem('Factorio')).rejects.toThrow('Daily limit')
   await on('2026-01-06')
   expect((await redeem('Factorio')).cost).toBe(4)
