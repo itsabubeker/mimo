@@ -17,7 +17,7 @@ export function Settings({ email }: { email?: string }) {
 
   return (
     <section className="space-y-6">
-      <h1 className="text-3xl">Settings</h1>
+      <h1 className="on-pattern text-3xl">Settings</h1>
       <div className="max-w-xl space-y-4 rounded-3xl border border-line bg-white p-5 text-sm">
         {email && <p className="wrap-break-word">Signed in as {email}</p>}
         <Button busy={busy} onClick={signOut}>

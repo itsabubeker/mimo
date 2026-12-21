@@ -46,9 +46,9 @@ export function Today({ name }: { name?: string }) {
   return (
     <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
+        <div className="on-pattern">
           <p className="text-lg font-medium">{name ? `Hello, ${name}` : 'Hello'}</p>
-          <p className="text-sm text-violet">
+          <p className="text-sm font-medium text-violet">
             {formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}
           </p>
           <h1 className="mt-4 text-3xl capitalize">{day}</h1>

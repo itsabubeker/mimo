@@ -8,7 +8,7 @@ type Props = {
   progress: WeekProgress[]
   /** What the bonus gives, like "3 hr of Factorio". */
   prize: string
-  /** True when a bonus is earned and not used yet. */
+  /** Shows the "Bonus earned" badge. */
   ready: boolean
 }
 

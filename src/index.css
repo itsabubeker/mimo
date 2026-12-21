@@ -112,6 +112,16 @@
   }
 }
 
+/* For text right on the page pattern. A halo in the page color hides the doodles behind it. */
+@utility on-pattern {
+  text-shadow:
+    0 0 2px var(--color-page),
+    0 0 4px var(--color-page),
+    0 0 8px var(--color-page),
+    0 0 12px var(--color-page),
+    0 0 16px var(--color-page);
+}
+
 /* A pill that shrinks a little when pressed. Most buttons should use the Button component. */
 @utility btn {
   position: relative;

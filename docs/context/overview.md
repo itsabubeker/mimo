@@ -24,7 +24,7 @@ All of these numbers are stored in the database.
 
 Clean and friendly: white cards with pastel areas and flat illustrations, on a light page. Colors, the font, animations and the `btn`, `field` and `checkbox` styles are in `src/index.css`.
 
-- The page has a small, pale doodle pattern and pastel areas have white confetti. The fox is the mascot and logo. No butterflies.
+- The page has a small, pale doodle pattern and pastel areas have white confetti. Text right on the page gets `on-pattern`, a halo that hides the doodles behind it. The fox is the mascot and logo. No butterflies.
 - Text is `ink`, or `muted` for secondary text. Never put colored or light grey text on a pastel.
 - A habit's or reward's illustration and colors come from its name, in `src/lib/habitStyle.ts` and `src/lib/rewardStyle.ts`. Illustrations are SVG files in `src/assets/`.
 - Main buttons are black pills and secondary ones are light grey. Use the `Button` component, which also shows loading and success. Keep text small and medium weight.

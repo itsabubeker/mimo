@@ -15,3 +15,14 @@ export const unitFor = (habit: Habit, amount: number) =>
 export function formatDate(date: string, options: Intl.DateTimeFormatOptions) {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString(undefined, { ...options, timeZone: 'UTC' })
 }
+
+/** Like formatDate, but for two dates, like "15–21 December". */
+export function formatDateRange(from: string, to: string, options: Intl.DateTimeFormatOptions) {
+  return new Intl.DateTimeFormat(undefined, { ...options, timeZone: 'UTC' }).formatRange(
+    new Date(`${from}T00:00:00Z`),
+    new Date(`${to}T00:00:00Z`),
+  )
+}
+
+/** Drops float noise, like 1.5000000001 hr. */
+export const roundAmount = (amount: number) => Number(amount.toFixed(2))

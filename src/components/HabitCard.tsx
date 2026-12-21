@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from 'react'
-import { isTimeUnit, plural, unitFor } from '../lib/format'
+import { isTimeUnit, plural, roundAmount, unitFor } from '../lib/format'
 import { habitStyle } from '../lib/habitStyle'
 import { type Habit, type Log, type Streak, useLogAction } from '../lib/useToday'
 import { Button } from './Button'
@@ -24,7 +24,7 @@ export function HabitCard({ habit, date, logs, streak, blockedBy }: Props) {
   const [input, setInput] = useState(String(habit.unit_size))
 
   const isTime = isTimeUnit(habit.unit)
-  const amount = Number(sum(logs.map((log) => log.amount)).toFixed(2))
+  const amount = roundAmount(sum(logs.map((log) => log.amount)))
   const points = sum(logs.map((log) => log.points))
   const earned = sum(logs.map((log) => log.earned))
   const style = habitStyle(habit.name)

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { addDays, weekOf } from './dates'
 import { supabase } from './supabase'
 
 export type Habit = {
@@ -50,16 +51,12 @@ export type Streak = { habit_id: string | null; period: 'day' | 'week'; streak: 
 /** Empty means the day is still ahead, or before the first log. */
 export type DayStatus = 'done' | 'rest' | 'miss' | 'pending' | 'empty'
 
-function addDays(date: string, days: number) {
-  const day = new Date(`${date}T00:00:00Z`)
-  day.setUTCDate(day.getUTCDate() + days)
-  return day.toISOString().slice(0, 10)
-}
-
-/** The 7 days of the date's week, from Monday. */
-function weekOf(date: string) {
-  const daysSinceMonday = (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7
-  return Array.from({ length: 7 }, (_, i) => addDays(date, i - daysSinceMonday))
+/** Each day of the date's week with its status from get_week_days. */
+export function weekStatuses(date: string, rows: { day: string; status: DayStatus }[]) {
+  return weekOf(date).map((day) => ({
+    day,
+    status: rows.find((row) => row.day === day)?.status ?? ('empty' as const),
+  }))
 }
 
 async function fetchToday() {
@@ -121,7 +118,6 @@ async function fetchToday() {
     supabase.rpc('get_claimable_bonus_week').throwOnError(),
   ])
 
-  const statuses = weekDays.data as { day: string; status: DayStatus }[]
   const bonusReward = (rewards.data as Reward[]).find(
     (reward) => reward.id === settings.data.weekly_bonus_reward_id,
   )
@@ -137,10 +133,7 @@ async function fetchToday() {
     rewards: rewards.data as Reward[],
     /** Today's only, latest first. */
     redemptions: redemptions.data as unknown as Redemption[],
-    week: weekOf(today).map((day) => ({
-      day,
-      status: statuses.find((row) => row.day === day)?.status ?? ('empty' as const),
-    })),
+    week: weekStatuses(today, weekDays.data as { day: string; status: DayStatus }[]),
     weekProgress: weekProgress.data as WeekProgress[],
     streaks: streaks.data as Streak[],
     bonusReady: bonusWeek.data !== null,
@@ -170,7 +163,11 @@ export function useLogAction(habitId: string, date: string) {
           .throwOnError()
       }
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ['today'] }),
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['today'] }),
+        queryClient.invalidateQueries({ queryKey: ['week'] }),
+      ]),
   })
 }
 

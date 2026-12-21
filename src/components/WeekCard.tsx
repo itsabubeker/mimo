@@ -10,6 +10,31 @@ const LOOKS: Record<DayStatus, { label: string; circle: string; icon?: IconName 
   empty: { label: '', circle: 'bg-mist' },
 }
 
+type DayProps = {
+  day: string
+  status: DayStatus
+  /** Size of the circle. */
+  circleClassName?: string
+  /** Added to the status label, like sr-only to hide it on small screens. */
+  labelClassName?: string
+}
+
+/** The weekday, a circle for the day's status and its label. */
+export function DayMark({ day, status, circleClassName = 'size-9', labelClassName = '' }: DayProps) {
+  const { label, circle, icon } = LOOKS[status]
+  return (
+    <>
+      <p className="text-muted">{formatDate(day, { weekday: 'short' })}</p>
+      <p
+        className={`mx-auto grid place-items-center rounded-full text-sm font-medium ${circleClassName} ${circle}`}
+      >
+        {icon ? <Icon name={icon} className="size-4.5" /> : formatDate(day, { day: 'numeric' })}
+      </p>
+      <p className={`min-h-4 ${labelClassName}`}>{label}</p>
+    </>
+  )
+}
+
 type Props = { week: { day: string; status: DayStatus }[]; streak: number }
 
 export function WeekCard({ week, streak }: Props) {
@@ -23,20 +48,11 @@ export function WeekCard({ week, streak }: Props) {
         </p>
       </div>
       <ol className="mt-5 grid grid-cols-7 text-center text-xs">
-        {week.map(({ day, status }) => {
-          const { label, circle, icon } = LOOKS[status]
-          return (
-            <li key={day} className="space-y-1.5">
-              <p className="text-muted">{formatDate(day, { weekday: 'short' })}</p>
-              <p
-                className={`mx-auto grid size-9 place-items-center rounded-full text-sm font-medium ${circle}`}
-              >
-                {icon ? <Icon name={icon} className="size-4.5" /> : formatDate(day, { day: 'numeric' })}
-              </p>
-              <p className="min-h-4">{label}</p>
-            </li>
-          )
-        })}
+        {week.map(({ day, status }) => (
+          <li key={day} className="space-y-1.5">
+            <DayMark day={day} status={status} />
+          </li>
+        ))}
       </ol>
     </section>
   )
