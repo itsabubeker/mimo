@@ -1,9 +1,12 @@
+import { Home } from './Home'
+import { useSession } from './lib/useSession'
+import { Login } from './screens/Login'
+
 function App() {
-  return (
-    <main className="grid min-h-dvh place-items-center bg-neutral-950 text-neutral-100">
-      <h1 className="text-2xl font-semibold">Metanoia</h1>
-    </main>
-  )
+  const { session, error } = useSession()
+
+  if (session === undefined) return null
+  return session ? <Home user={session.user} /> : <Login redirectError={error} />
 }
 
 export default App

@@ -7,4 +7,4 @@ if (!url || !key) {
   throw new Error('Missing Supabase settings. Copy .env.example to .env.local and fill it in.')
 }
 
-export const supabase = createClient(url, key)
+export const supabase = createClient(url, key, { auth: { flowType: 'pkce' } })

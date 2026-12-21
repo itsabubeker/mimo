@@ -4,8 +4,8 @@
 |---|---|---|
 | 0 | Project setup | Done |
 | 1 | [Database](../tasks/01-database.md) | Done |
-| 2 | [Login](../tasks/02-login.md) | Next |
-| 3 | [Today screen](../tasks/03-today.md) | |
+| 2 | [Login](../tasks/02-login.md) | Done |
+| 3 | [Today screen](../tasks/03-today.md) | Next |
 | 4 | [Rewards screen](../tasks/04-rewards.md) | |
 | 5 | [Week screen](../tasks/05-week.md) | |
 | 6 | [Settings screen](../tasks/06-settings.md) | |

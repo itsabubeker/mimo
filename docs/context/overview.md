@@ -23,7 +23,7 @@ All of these numbers are stored in the database.
 
 - **Rules run in Postgres functions**, so a phone and a PC can't spend the same points. The browser can't write logs or redemptions directly.
 - **Undo** removes the latest log for a habit and day, which keeps the other logs' points correct.
-- **Login uses an emailed code**, because a magic link on iPhone opens in Safari and not in the installed app.
+- **Login uses Google only**, so there are no passwords or emails to manage. Emailed codes need an editable email template, which new free Supabase projects only get with their own email server. Google login in the installed iPhone app is unproven until task 7 tests it.
 - **Nothing is hard deleted.** Rows are marked `archived` or `deleted`.
 - **No browser testing.** Check work with the build, lint and rule tests.
 - **The Supabase secret key is never used** by this app. Never put a secret in a `VITE_` variable, because those are public.
