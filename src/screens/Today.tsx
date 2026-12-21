@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import fox from '../assets/fox.svg'
 import { ActivityCard } from '../components/ActivityCard'
+import { BalanceCard } from '../components/BalanceCard'
 import { BonusCard } from '../components/BonusCard'
 import { HabitCard } from '../components/HabitCard'
 import { LoadError } from '../components/LoadError'
-import { Meter } from '../components/Meter'
 import { Pop } from '../components/Pop'
 import { RewardsCard } from '../components/RewardsCard'
 import { WeekCard } from '../components/WeekCard'
@@ -118,28 +117,7 @@ export function Today({ name }: { name?: string }) {
         </div>
 
         <div className="contents lg:block lg:space-y-5">
-          <section
-            aria-label="Points"
-            className="confetti order-1 rounded-3xl border border-line bg-linear-to-b from-lime to-white p-5"
-          >
-            <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-stretch">
-              <div>
-                <h2 className="text-lg font-medium">Balance</h2>
-                <p className="text-muted">
-                  <span className="text-5xl font-medium text-ink">
-                    <Pop value={data.balance} />
-                  </span> /{' '}
-                  {data.balanceCap} points
-                </p>
-              </div>
-              <img src={fox} alt="" className="w-32 shrink-0 lg:w-full" />
-            </div>
-            <Meter
-              value={data.balance}
-              max={data.balanceCap}
-              className="mt-4 h-2.5"
-              fillClassName="bg-violet"
-            />
+          <BalanceCard balance={data.balance} cap={data.balanceCap}>
             {lost > 0 && (
               <p role="status" className="mt-3 rounded-xl bg-peach px-3 py-2 text-xs motion-safe:animate-enter">
                 {lost} {plural(lost, 'point')} lost because your balance was full.
@@ -159,7 +137,7 @@ export function Today({ name }: { name?: string }) {
                 </dd>
               </div>
             </dl>
-          </section>
+          </BalanceCard>
 
           <RewardsCard rewards={data.rewards} balance={data.balance} />
         </div>

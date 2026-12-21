@@ -22,7 +22,28 @@ export type Log = {
   created_at: string
 }
 
-export type Reward = { id: string; name: string; unit: string | null; cost: number }
+export type Reward = {
+  id: string
+  name: string
+  unit: string | null
+  cost: number
+  /** How many can be redeemed per day. Null means no limit. */
+  daily_cap: number | null
+}
+
+export type Redemption = {
+  id: string
+  reward_id: string
+  quantity: number
+  /** The total for the whole quantity. */
+  cost: number
+  /** Set when a weekly bonus paid for it. */
+  bonus_week: string | null
+  created_at: string
+  /** Comes with the redemption, so it's there even if the reward is archived. */
+  reward: { name: string; unit: string | null }
+}
+
 export type WeekProgress = { habit_id: string; days_done: number; days_target: number }
 /** The overall streak has no habit. */
 export type Streak = { habit_id: string | null; period: 'day' | 'week'; streak: number }
@@ -52,6 +73,7 @@ async function fetchToday() {
     balance,
     settings,
     rewards,
+    redemptions,
     weekDays,
     weekProgress,
     streaks,
@@ -81,10 +103,17 @@ async function fetchToday() {
       .throwOnError(),
     supabase
       .from('rewards')
-      .select('id, name, unit, cost')
+      .select('id, name, unit, cost, daily_cap')
       .eq('archived', false)
       .order('sort_order')
       .order('created_at')
+      .throwOnError(),
+    supabase
+      .from('redemptions')
+      .select('id, reward_id, quantity, cost, bonus_week, created_at, reward:rewards(name, unit)')
+      .eq('deleted', false)
+      .eq('date', today)
+      .order('created_at', { ascending: false })
       .throwOnError(),
     supabase.rpc('get_week_days').throwOnError(),
     supabase.rpc('get_week_progress').throwOnError(),
@@ -106,6 +135,8 @@ async function fetchToday() {
     balance: balance.data as number,
     balanceCap: settings.data.balance_cap as number,
     rewards: rewards.data as Reward[],
+    /** Today's only, latest first. */
+    redemptions: redemptions.data as unknown as Redemption[],
     week: weekOf(today).map((day) => ({
       day,
       status: statuses.find((row) => row.day === day)?.status ?? ('empty' as const),
@@ -136,6 +167,30 @@ export function useLogAction(habitId: string, date: string) {
       } else {
         await supabase
           .rpc('log_habit', { ...target, p_amount: action.amount })
+          .throwOnError()
+      }
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['today'] }),
+  })
+}
+
+export type RewardAction =
+  | { type: 'redeem'; rewardId: string }
+  | { type: 'bonus' }
+  | { type: 'undo'; redemptionId: string }
+
+/** Redeems a reward or the weekly bonus, or undoes one. Stays pending until the screen's data is fresh. */
+export function useRewardAction() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (action: RewardAction) => {
+      if (action.type === 'redeem') {
+        await supabase.rpc('redeem_reward', { p_reward_id: action.rewardId }).throwOnError()
+      } else if (action.type === 'bonus') {
+        await supabase.rpc('redeem_weekly_bonus').throwOnError()
+      } else {
+        await supabase
+          .rpc('undo_redemption', { p_redemption_id: action.redemptionId })
           .throwOnError()
       }
     },
