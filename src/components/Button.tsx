@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react'
 import { Icon } from './Icon'
 
 const LOOKS = {
-  primary: 'bg-ink text-white enabled:hover:bg-ink-soft',
+  primary: 'bg-ink text-on-ink enabled:hover:bg-ink-soft',
   secondary: 'bg-mist enabled:hover:bg-line',
 }
 

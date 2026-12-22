@@ -99,6 +99,13 @@ test('seeding twice creates the defaults once', async () => {
   expect(await value('select count(*)::int from rewards')).toBe(3)
 })
 
+test('the defaults come with covers, and a cover must look like a cover name', async () => {
+  expect(await value("select cover from habits where name = 'Gym'")).toBe('gym')
+  expect(await value("select cover from rewards where name = 'Factorio'")).toBe('factory')
+  await db.exec("update habits set cover = null where name = 'Gym'")
+  await expect(db.exec(`update rewards set cover = 'Not a cover!'`)).rejects.toThrow('check')
+})
+
 test('a perfect gym day earns 14', async () => {
   await log('Meditation', 10)
   for (let i = 0; i < 4; i++) await log('English speaking')
@@ -122,6 +129,15 @@ test('undo removes the latest log only', async () => {
   expect(await balance()).toBe(0)
   expect((await log('Work', 1)).earned).toBe(1)
   expect(await value('select count(*)::int from logs')).toBe(3) // soft delete
+})
+
+test('a log whose points are spent can\'t be undone until the reward is', async () => {
+  await log('Work', 6)
+  const spent = await redeem('Clash Royale match')
+  await expect(undo('Work')).rejects.toThrow('Undo the reward first')
+  await rows('select undo_redemption($1)', [spent.id])
+  await undo('Work')
+  expect(await balance()).toBe(0)
 })
 
 test('points over the balance cap are lost, not hidden', async () => {

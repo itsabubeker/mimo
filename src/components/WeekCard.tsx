@@ -3,7 +3,7 @@ import type { DayStatus } from '../lib/useToday'
 import { Icon, type IconName } from './Icon'
 
 const LOOKS: Record<DayStatus, { label: string; circle: string; icon?: IconName }> = {
-  done: { label: 'Done', circle: 'bg-ink text-white', icon: 'check' },
+  done: { label: 'Done', circle: 'bg-ink text-on-ink', icon: 'check' },
   rest: { label: 'Rest', circle: 'bg-lilac', icon: 'moon' },
   miss: { label: 'Missed', circle: 'bg-rose', icon: 'cross' },
   pending: { label: 'Today', circle: 'border-2 border-violet' },
@@ -39,7 +39,7 @@ type Props = { week: { day: string; status: DayStatus }[]; streak: number }
 
 export function WeekCard({ week, streak }: Props) {
   return (
-    <section className="min-w-0 flex-1 basis-80 rounded-3xl border border-line bg-white p-5">
+    <section className="min-w-0 flex-1 basis-80 rounded-3xl border border-line bg-card p-5">
       <div className="flex items-center justify-between gap-3">
         <h2 className="font-medium">This week</h2>
         <p className="flex items-center gap-1.5 rounded-full bg-peach py-1 pr-3 pl-2 text-xs font-medium">

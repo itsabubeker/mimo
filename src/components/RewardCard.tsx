@@ -1,5 +1,5 @@
 import { plural } from '../lib/format'
-import { rewardStyle } from '../lib/rewardStyle'
+import { rewardCover } from '../lib/covers'
 import { type Reward, useRewardAction } from '../lib/useToday'
 import { Button } from './Button'
 
@@ -12,7 +12,7 @@ type Props = {
 
 export function RewardCard({ reward, balance, used }: Props) {
   const action = useRewardAction()
-  const style = rewardStyle(reward.name)
+  const style = rewardCover(reward.cover)
 
   const left = reward.daily_cap === null ? null : Math.max(reward.daily_cap - used, 0)
   const missing = reward.cost - balance
@@ -24,7 +24,7 @@ export function RewardCard({ reward, balance, used }: Props) {
         : undefined
 
   return (
-    <li className="flex min-w-0 flex-col rounded-3xl border border-line bg-white p-2.5">
+    <li className="flex min-w-0 flex-col rounded-3xl border border-line bg-card p-2.5">
       <div className={`confetti rounded-2xl ${style.tile}`}>
         <img src={style.image} alt="" className="mx-auto h-28 py-4" />
       </div>

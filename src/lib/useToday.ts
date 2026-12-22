@@ -11,6 +11,8 @@ export type Habit = {
   unit_size: number
   min_amount: number
   blocked_by_habit_id: string | null
+  /** Picked in Settings. Null shows the default picture. */
+  cover: string | null
 }
 
 export type Log = {
@@ -30,6 +32,8 @@ export type Reward = {
   cost: number
   /** How many can be redeemed per day. Null means no limit. */
   daily_cap: number | null
+  /** Picked in Settings. Null shows the default picture. */
+  cover: string | null
 }
 
 export type Redemption = {
@@ -42,7 +46,7 @@ export type Redemption = {
   bonus_week: string | null
   created_at: string
   /** Comes with the redemption, so it's there even if the reward is archived. */
-  reward: { name: string; unit: string | null }
+  reward: { name: string; unit: string | null; cover: string | null }
 }
 
 export type WeekProgress = { habit_id: string; days_done: number; days_target: number }
@@ -79,7 +83,7 @@ async function fetchToday() {
     supabase
       .from('habits')
       .select(
-        'id, name, details, unit, target, unit_size, min_amount, blocked_by_habit_id',
+        'id, name, details, unit, target, unit_size, min_amount, blocked_by_habit_id, cover',
       )
       .eq('archived', false)
       .order('sort_order')
@@ -100,14 +104,14 @@ async function fetchToday() {
       .throwOnError(),
     supabase
       .from('rewards')
-      .select('id, name, unit, cost, daily_cap')
+      .select('id, name, unit, cost, daily_cap, cover')
       .eq('archived', false)
       .order('sort_order')
       .order('created_at')
       .throwOnError(),
     supabase
       .from('redemptions')
-      .select('id, reward_id, quantity, cost, bonus_week, created_at, reward:rewards(name, unit)')
+      .select('id, reward_id, quantity, cost, bonus_week, created_at, reward:rewards(name, unit, cover)')
       .eq('deleted', false)
       .eq('date', today)
       .order('created_at', { ascending: false })
@@ -137,6 +141,7 @@ async function fetchToday() {
     weekProgress: weekProgress.data as WeekProgress[],
     streaks: streaks.data as Streak[],
     bonusReady: bonusWeek.data !== null,
+    bonusCover: bonusReward?.cover ?? null,
     bonusPrize:
       bonusReward &&
       `${quantity} ${bonusReward.unit ? `${bonusReward.unit} of` : '×'} ${bonusReward.name}`,

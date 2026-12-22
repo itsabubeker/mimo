@@ -5,6 +5,27 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#faf9ff" />
+    <script>
+      // Sets the theme before the page draws, so it doesn't flash. Settings saves the choice
+      // (src/lib/theme.ts) and none means System, which follows the device even while open.
+      ;(function () {
+        var system = matchMedia('(prefers-color-scheme: dark)')
+        function apply() {
+          var saved = null
+          try {
+            saved = localStorage.getItem('theme')
+          } catch (e) {}
+          var dark = saved ? saved === 'dark' : system.matches
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+          // The page color of each theme, for the phone's status bar.
+          document.querySelector('meta[name="theme-color"]').content = dark ? '#121118' : '#faf9ff'
+        }
+        apply()
+        system.addEventListener('change', apply)
+        addEventListener('themechange', apply)
+        addEventListener('storage', apply)
+      })()
+    </script>
     <title>Metanoia</title>
   </head>
   <body>

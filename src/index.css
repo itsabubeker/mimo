@@ -10,8 +10,12 @@
   --color-muted: #5a5a70;
   --color-violet: #4f45c2;
 
+  /* Text and icons on an ink background, like the main buttons. */
+  --color-on-ink: #fff;
+
   /* Surfaces. Cards are white so they stand out from the page. */
   --color-page: #faf9ff;
+  --color-card: #fff;
   --color-line: #e8e9f2;
   --color-mist: #f1f3fa;
   --color-peach: #fff1dd;
@@ -19,7 +23,8 @@
   --color-rose: #ffe6f2;
   --color-sky: #e6edff;
   --color-mint: #e2f6ec;
-  --color-lime: #eef3b4;
+  /* Behind the fox: lime by day, night blue in dark mode, which sets off the fox's orange. */
+  --color-hero: #eef3b4;
 
   /* Progress bars */
   --color-bar-orange: #c96a08;
@@ -72,10 +77,54 @@
   }
 }
 
+/*
+ * Dark mode is on when <html> has data-theme="dark". A script in index.html sets it from
+ * the choice in Settings, or from the device when that's System. Dark mode keeps the color
+ * names and swaps their values: ink turns light, so main buttons become light pills, and
+ * pastels become dark tints. Use dark: or @variant dark for anything else.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-ink: #eeedf6;
+    --color-ink-soft: #cfcde0;
+    --color-muted: #a9a8bf;
+    --color-violet: #a49cff;
+    --color-on-ink: #1d1c24;
+
+    --color-page: #121118;
+    --color-card: #1c1b24;
+    --color-line: #312f3e;
+    --color-mist: #272633;
+    --color-peach: #3a2b1b;
+    --color-lilac: #2e2644;
+    --color-rose: #3c2130;
+    --color-sky: #212b46;
+    --color-mint: #1b3228;
+    --color-hero: #2c2858;
+
+    --color-bar-orange: #ee9440;
+    --color-bar-purple: #a689ff;
+    --color-bar-pink: #f06d9f;
+    --color-bar-blue: #7d93ff;
+    --color-bar-green: #4dbd89;
+  }
+
   body {
     background: var(--color-page) url("./assets/pattern-page.svg");
     color: var(--color-ink);
+
+    /* The day pattern has a sun, wind and clouds. The night one has a moon and stars. */
+    @variant dark {
+      background: var(--color-page) url("./assets/pattern-page-dark.svg");
+    }
   }
 
   button:not(:disabled, [aria-disabled="true"]),
@@ -110,6 +159,11 @@
     border-radius: inherit;
     background: url("./assets/pattern-tile.svg");
   }
+  @variant dark {
+    &::before {
+      opacity: 0.1;
+    }
+  }
 }
 
 /* For text right on the page pattern. A halo in the page color hides the doodles behind it. */
@@ -120,6 +174,22 @@
     0 0 8px var(--color-page),
     0 0 12px var(--color-page),
     0 0 16px var(--color-page);
+}
+
+/*
+ * For a popover: opens under its button, which shares its anchor name, and flips
+ * when there's no room. Browsers that can't anchor show it in the middle of the screen.
+ */
+@layer components {
+  @supports (anchor-name: --a) {
+    .popover-below {
+      inset: auto;
+      top: anchor(bottom);
+      left: anchor(left);
+      margin: 0.5rem 0;
+      position-try-fallbacks: flip-block, flip-inline;
+    }
+  }
 }
 
 /* A pill that shrinks a little when pressed. Most buttons should use the Button component. */
@@ -167,7 +237,7 @@
     background: var(--color-line);
   }
   &:focus-within {
-    background: white;
+    background: var(--color-card);
     outline-color: var(--color-violet);
   }
   &:has(:user-invalid) {
@@ -185,7 +255,7 @@
   appearance: none;
   border: 1.5px solid var(--color-muted);
   border-radius: 0.4rem;
-  background: white;
+  background: var(--color-card);
   transition:
     background-color 150ms,
     border-color 150ms,
@@ -195,7 +265,7 @@
     content: "";
     width: 0.875rem;
     height: 0.875rem;
-    background: white;
+    background: var(--color-on-ink);
     mask: url("./assets/check.svg") center / contain no-repeat;
     clip-path: inset(0 100% 0 0);
   }

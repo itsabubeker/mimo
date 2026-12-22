@@ -1,11 +1,11 @@
-import { rewardStyle } from '../lib/rewardStyle'
+import { rewardCover } from '../lib/covers'
 import { useRewardAction } from '../lib/useToday'
 import { Button } from './Button'
 
 /** The weekly bonus, once it's earned. The prize is like "3 hr of Factorio". */
-export function FreeRewardCard({ prize }: { prize: string }) {
+export function FreeRewardCard({ prize, cover }: { prize: string; cover: string | null }) {
   const action = useRewardAction()
-  const style = rewardStyle(prize)
+  const style = rewardCover(cover)
 
   return (
     <section

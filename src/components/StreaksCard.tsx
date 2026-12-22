@@ -1,5 +1,5 @@
 import { plural } from '../lib/format'
-import { habitStyle } from '../lib/habitStyle'
+import { habitCover } from '../lib/covers'
 import type { Habit, Streak } from '../lib/useToday'
 import { Icon } from './Icon'
 
@@ -10,7 +10,7 @@ export function StreaksCard({ habits, streaks }: Props) {
   const overall = streaks.find((row) => row.habit_id === null)?.streak ?? 0
 
   return (
-    <section className="rounded-3xl border border-line bg-white p-5">
+    <section className="rounded-3xl border border-line bg-card p-5">
       <h2 className="font-medium">Streaks</h2>
       <p className="text-xs text-muted">Where you are today.</p>
 
@@ -26,7 +26,7 @@ export function StreaksCard({ habits, streaks }: Props) {
         {habits.map((habit) => {
           const streak = streaks.find((row) => row.habit_id === habit.id)
           if (!streak) return null
-          const style = habitStyle(habit.name)
+          const style = habitCover(habit.cover)
           return (
             <li key={habit.id} className="flex items-center gap-3 text-sm">
               <div className={`shrink-0 rounded-xl p-1 ${style.tile}`}>

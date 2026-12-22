@@ -31,8 +31,8 @@ export function Login({ redirectError }: { redirectError: string | null }) {
 
   return (
     <main className="grid min-h-dvh place-items-center p-6">
-      <div className="w-full max-w-sm space-y-6 rounded-4xl border border-line bg-white p-6 text-center">
-        <div className="confetti rounded-3xl bg-linear-to-b from-lime to-white p-4">
+      <div className="w-full max-w-sm space-y-6 rounded-4xl border border-line bg-card p-6 text-center">
+        <div className="confetti rounded-3xl bg-linear-to-b from-hero to-card p-4">
           <img src={fox} alt="" className="mx-auto w-56" />
         </div>
         <div>

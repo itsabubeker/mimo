@@ -52,7 +52,7 @@ export function Week() {
             </Button>
           )}
           {/* A pager, not a switch: the dates sit between the arrows and nothing looks picked. */}
-          <nav aria-label="Weeks" className="flex items-center rounded-full border border-line bg-white p-1">
+          <nav aria-label="Weeks" className="flex items-center rounded-full border border-line bg-card p-1">
             <button
               type="button"
               disabled={isFirstWeek}

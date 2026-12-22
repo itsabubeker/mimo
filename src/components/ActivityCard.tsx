@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
-import target from '../assets/habit.svg'
+import target from '../assets/habits/default.svg'
 import { plural, unitFor } from '../lib/format'
-import { habitStyle } from '../lib/habitStyle'
+import { habitCover } from '../lib/covers'
 import type { Habit, Log } from '../lib/useToday'
 
 /** How many columns are left in the last row, or the whole row when it's full. */
@@ -19,7 +19,7 @@ export function ActivityCard({ habits, logs }: { habits: Habit[]; logs: Log[] })
   return (
     <section
       style={spans}
-      className="flex min-w-0 flex-col rounded-3xl border border-line bg-white p-4 @lg:col-span-(--span-2) @3xl:col-span-(--span-3) @5xl:col-span-(--span-4) @7xl:col-span-(--span-5)"
+      className="flex min-w-0 flex-col rounded-3xl border border-line bg-card p-4 @lg:col-span-(--span-2) @3xl:col-span-(--span-3) @5xl:col-span-(--span-4) @7xl:col-span-(--span-5)"
     >
       <h2 className="font-medium">Activity</h2>
       {logs.length === 0 ? (
@@ -32,7 +32,7 @@ export function ActivityCard({ habits, logs }: { habits: Habit[]; logs: Log[] })
           {logs.map((log) => {
             const habit = habits.find((other) => other.id === log.habit_id)
             if (!habit) return null
-            const style = habitStyle(habit.name)
+            const style = habitCover(habit.cover)
             return (
               <li
                 key={log.id}

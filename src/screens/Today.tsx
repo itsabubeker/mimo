@@ -56,7 +56,7 @@ export function Today({ name }: { name?: string }) {
         <div
           role="group"
           aria-label="Day"
-          className="relative grid grid-cols-2 rounded-full border border-line bg-white p-1"
+          className="relative grid grid-cols-2 rounded-full border border-line bg-card p-1"
         >
           {/* Slides to the picked day. */}
           <span
@@ -69,7 +69,7 @@ export function Today({ name }: { name?: string }) {
               type="button"
               onClick={() => setDay(option)}
               aria-pressed={day === option}
-              className={`btn h-9 capitalize ${day === option ? 'text-white' : 'text-muted hover:text-ink'}`}
+              className={`btn h-9 capitalize ${day === option ? 'text-on-ink' : 'text-muted hover:text-ink'}`}
             >
               {option}
             </button>

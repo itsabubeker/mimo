@@ -16,7 +16,7 @@ export function BalanceCard({
   return (
     <section
       aria-label="Points"
-      className="confetti order-1 rounded-3xl border border-line bg-linear-to-b from-lime to-white p-5"
+      className="confetti order-1 rounded-3xl border border-line bg-linear-to-b from-hero to-card p-5"
     >
       <div className="flex items-center justify-between gap-4 lg:flex-col lg:items-stretch">
         <div>

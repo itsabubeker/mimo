@@ -24,9 +24,10 @@ All of these numbers are stored in the database.
 
 Clean and friendly: white cards with pastel areas and flat illustrations, on a light page. Colors, the font, animations and the `btn`, `field` and `checkbox` styles are in `src/index.css`.
 
-- The page has a small, pale doodle pattern and pastel areas have white confetti. Text right on the page gets `on-pattern`, a halo that hides the doodles behind it. The fox is the mascot and logo. No butterflies.
+- The page has a small, pale doodle pattern: sun, wind and clouds by day, moon and stars in dark mode. Pastel areas have white confetti. Text right on the page gets `on-pattern`, a halo that hides the doodles behind it. The fox is the mascot and logo. No butterflies.
 - Text is `ink`, or `muted` for secondary text. Never put colored or light grey text on a pastel.
-- A habit's or reward's illustration and colors come from its name, in `src/lib/habitStyle.ts` and `src/lib/rewardStyle.ts`. Illustrations are SVG files in `src/assets/`.
+- Dark mode follows the device, or the theme picked in Settings, saved on each device. It swaps the color values in `src/index.css`, so use the color names and never `white` or `black`: cards are `bg-card` and text on `bg-ink` is `text-on-ink`.
+- A habit's or reward's illustration and colors come from the cover picked in Settings, listed in `src/lib/covers.ts`. Without one it gets the default. Covers are SVG files in `src/assets/habits/` and `src/assets/rewards/`. Their ids are stored, so never rename or remove one.
 - Main buttons are black pills and secondary ones are light grey. Use the `Button` component, which also shows loading and success. Keep text small and medium weight.
 - Progress bars are split into sections, like one per block or day (`Meter`).
 - Motion is short and only answers an action or a change. Anything that moves uses `motion-safe:`.
@@ -35,7 +36,9 @@ Clean and friendly: white cards with pastel areas and flat illustrations, on a l
 ## Decisions
 
 - **Rules run in Postgres functions**, so a phone and a PC can't spend the same points. The browser can't write logs or redemptions directly.
+- **Settings write habits, rewards and rules straight to their tables.** Row level security keeps each user to their own rows, and points are stored on each log, so an edit can't change points already earned.
 - **Undo** removes the latest log for a habit and day, which keeps the other logs' points correct.
+- **The balance never goes below zero.** Undoing a log whose points are spent is refused until the reward is undone. Clamping at zero instead would let a fake log pay for a reward. A reward can only be undone on its day, so a spent log from an earlier day stays.
 - **Login uses Google only**, so there are no passwords or emails to manage. Emailed codes need an editable email template, which new free Supabase projects only get with their own email server. Google login in the installed iPhone app is unproven until task 7 tests it.
 - **Nothing is hard deleted.** Rows are marked `archived` or `deleted`.
 - **No browser testing.** Check work with the build, lint and rule tests.

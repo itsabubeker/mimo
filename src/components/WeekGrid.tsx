@@ -1,5 +1,5 @@
 import { plural, roundAmount, unitFor } from '../lib/format'
-import { habitStyle } from '../lib/habitStyle'
+import { habitCover } from '../lib/covers'
 import type { DayStatus, Habit } from '../lib/useToday'
 import type { HabitDay } from '../lib/useWeek'
 import { DayMark } from './WeekCard'
@@ -28,7 +28,7 @@ function Cell({ habit, entry, ahead }: { habit: Habit; entry?: HabitDay; ahead: 
   return (
     <div
       title={text}
-      className={`grid h-9 place-items-center rounded-lg text-xs font-medium ${entry.met ? habitStyle(habit.name).tile : 'border border-line text-muted'}`}
+      className={`grid h-9 place-items-center rounded-lg text-xs font-medium ${entry.met ? habitCover(habit.cover).tile : 'border border-line text-muted'}`}
     >
       <span aria-hidden>{amount}</span>
       <span className="sr-only">{text}</span>
@@ -42,7 +42,7 @@ export function WeekGrid({ habits, days, habitDays, today }: Props) {
     habitDays.find((entry) => entry.habit_id === habitId && entry.day === day)
 
   return (
-    <section className="rounded-3xl border border-line bg-white p-3 sm:p-5">
+    <section className="rounded-3xl border border-line bg-card p-3 sm:p-5">
       <div className="flex items-center justify-between gap-3 px-1 sm:px-0">
         <h2 className="font-medium">Habits</h2>
         <p className="rounded-full bg-mist px-3 py-1 text-xs font-medium">
@@ -71,7 +71,7 @@ export function WeekGrid({ habits, days, habitDays, today }: Props) {
           </thead>
           <tbody>
             {habits.map((habit) => {
-              const style = habitStyle(habit.name)
+              const style = habitCover(habit.cover)
               return (
                 <tr key={habit.id}>
                   <th scope="row" className="w-18 pr-1 text-left font-normal sm:w-44">

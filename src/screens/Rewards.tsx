@@ -30,7 +30,7 @@ export function Rewards() {
       {/* Phones stack every card by its order. Wider screens split them into two columns. */}
       <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem]">
         <div className="contents lg:block lg:space-y-5">
-          {data.bonusReady && data.bonusPrize && <FreeRewardCard prize={data.bonusPrize} />}
+          {data.bonusReady && data.bonusPrize && <FreeRewardCard prize={data.bonusPrize} cover={data.bonusCover} />}
 
           <section aria-label="All rewards" className="@container order-3">
             {data.rewards.length === 0 ? (

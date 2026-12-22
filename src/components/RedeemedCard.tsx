@@ -1,6 +1,6 @@
-import gift from '../assets/reward.svg'
+import gift from '../assets/rewards/default.svg'
 import { plural } from '../lib/format'
-import { rewardStyle } from '../lib/rewardStyle'
+import { rewardCover } from '../lib/covers'
 import { type Redemption, useRewardAction } from '../lib/useToday'
 import { Button } from './Button'
 import { Icon } from './Icon'
@@ -8,7 +8,7 @@ import { Icon } from './Icon'
 function RedeemedItem({ redemption }: { redemption: Redemption }) {
   const action = useRewardAction()
   const { reward, quantity, cost } = redemption
-  const style = rewardStyle(reward.name)
+  const style = rewardCover(reward.cover)
 
   return (
     <li className="motion-safe:animate-enter">
@@ -52,7 +52,7 @@ function RedeemedItem({ redemption }: { redemption: Redemption }) {
 
 export function RedeemedCard({ redemptions }: { redemptions: Redemption[] }) {
   return (
-    <section className="order-4 rounded-3xl border border-line bg-white p-5">
+    <section className="order-4 rounded-3xl border border-line bg-card p-5">
       <h2 className="font-medium">Redeemed today</h2>
       {redemptions.length === 0 ? (
         <div className="py-4 text-center text-sm text-muted">

@@ -1,21 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Sun -->
+  <!-- Daytime: sun, wind, clouds, a bird, a leaf, a rainbow and a kite. -->
   <g transform="translate(60 65)" stroke="#ffe0b0">
     <circle r="10" fill="#ffe9c4"/>
     <path d="M0-17v-6M0 17v6M-17 0h-6M17 0h6M-12-12l-4-4M12 12l4 4M-12 12l-4 4M12-12l4-4"/>
   </g>
-  <path transform="translate(233 58)" d="M-10 0c7-7 10 7 17 0s10 7 17 0" stroke="#fbd3e5"/>
+  <!-- Wind -->
+  <path transform="translate(233 58)" d="M-18-5h20a6 6 0 1 0-6-6M-18 4h28a6 6 0 1 1-6 6M-18 13h10" stroke="#fbd3e5"/>
   <path transform="translate(406 70) scale(1.2)" d="M-16 10a8 8 0 0 1-1-16 12 12 0 0 1 22-5 9.5 9.5 0 0 1 11 9.5 6 6 0 0 1 0 11.5Z" stroke="#cfdcff"/>
 
-  <path transform="translate(130 195)" d="M0-13c2 9 4 11 13 13-9 2-11 4-13 13-2-9-4-11-13-13 9-2 11-4 13-13Z" fill="#dcd6fa"/>
+  <!-- Bird -->
+  <path transform="translate(130 195)" d="M-14 0c4-7 10-7 14 0 4-7 10-7 14 0" stroke="#dcd6fa"/>
   <path transform="translate(303 190)" d="M-18-12c20-6 34 4 36 24-20 4-34-4-36-24ZM-12-7l30 19" stroke="#c6ebd8"/>
   <circle cx="470" cy="200" r="4" fill="#fbd3e5"/>
 
-  <path transform="translate(60 325)" d="m0-17 5 11 12 1.5-9 8 2.5 12L0 9.5l-10.5 6 2.5-12-9-8L-5-6Z" stroke="#ffe0b0"/>
+  <!-- Rainbow -->
+  <path transform="translate(60 330)" d="M-18 6a18 18 0 0 1 36 0M-11 6a11 11 0 0 1 22 0" stroke="#ffe0b0"/>
   <path transform="translate(233 325)" d="M-16 10a8 8 0 0 1-1-16 12 12 0 0 1 22-5 9.5 9.5 0 0 1 11 9.5 6 6 0 0 1 0 11.5Z" stroke="#dcd6fa"/>
   <circle cx="406" cy="330" r="9" stroke="#c6ebd8"/>
 
   <path d="M130 448v14M123 455h14" stroke="#cfdcff"/>
-  <path transform="translate(303 455)" d="M10 11a14 14 0 1 1-10-22 11 11 0 0 0 10 22Z" stroke="#cfdcff"/>
+  <!-- Kite -->
+  <path transform="translate(303 448)" d="M0-14 10-2 0 10-10-2ZM0 10c-4 5 4 8 0 14" stroke="#cfdcff"/>
   <path transform="translate(470 450)" d="M0-13c2 9 4 11 13 13-9 2-11 4-13 13-2-9-4-11-13-13 9-2 11-4 13-13Z" fill="#ffe9c4"/>
 </svg>

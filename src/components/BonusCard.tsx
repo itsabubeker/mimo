@@ -1,4 +1,4 @@
-import { habitStyle } from '../lib/habitStyle'
+import { habitCover } from '../lib/covers'
 import type { Habit, WeekProgress } from '../lib/useToday'
 import { Icon } from './Icon'
 import { Meter } from './Meter'
@@ -14,11 +14,11 @@ type Props = {
 
 export function BonusCard({ habits, progress, prize, ready }: Props) {
   return (
-    <section className="min-w-0 flex-1 basis-80 rounded-3xl border border-line bg-white p-5">
+    <section className="min-w-0 flex-1 basis-80 rounded-3xl border border-line bg-card p-5">
       <div className="flex items-center justify-between gap-3">
         <h2 className="font-medium">Weekly bonus</h2>
         {ready && (
-          <p className="flex items-center gap-1 rounded-full bg-ink py-1 pr-3 pl-2 text-xs font-medium text-white">
+          <p className="flex items-center gap-1 rounded-full bg-ink py-1 pr-3 pl-2 text-xs font-medium text-on-ink">
             <Icon name="check" className="size-3.5" />
             Bonus earned
           </p>
@@ -36,7 +36,7 @@ export function BonusCard({ habits, progress, prize, ready }: Props) {
                 value={goal.days_done}
                 max={goal.days_target}
                 className="h-1.5 flex-1"
-                fillClassName={habitStyle(habit.name).bar}
+                fillClassName={habitCover(habit.cover).bar}
               />
               <p className="shrink-0 text-xs text-muted">
                 <span className="text-sm font-medium text-ink">{goal.days_done}</span> /{' '}

@@ -1,15 +1,15 @@
 import { plural } from '../lib/format'
-import { rewardStyle } from '../lib/rewardStyle'
+import { rewardCover } from '../lib/covers'
 import type { Reward } from '../lib/useToday'
 
 /** Shows what the balance can buy. Redeeming happens on the Rewards screen. */
 export function RewardsCard({ rewards, balance }: { rewards: Reward[]; balance: number }) {
   return (
-    <section className="order-3 rounded-3xl border border-line bg-white p-5">
+    <section className="order-3 rounded-3xl border border-line bg-card p-5">
       <h2 className="font-medium">Your points can buy</h2>
       <ul className="mt-4 space-y-3">
         {rewards.map((reward) => {
-          const style = rewardStyle(reward.name)
+          const style = rewardCover(reward.cover)
           const missing = reward.cost - balance
           return (
             <li key={reward.id} className="flex items-center gap-3">

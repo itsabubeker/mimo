@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react'
 import { isTimeUnit, plural, roundAmount, unitFor } from '../lib/format'
-import { habitStyle } from '../lib/habitStyle'
+import { habitCover } from '../lib/covers'
 import { type Habit, type Log, type Streak, useLogAction } from '../lib/useToday'
 import { Button } from './Button'
 import { Icon } from './Icon'
@@ -27,7 +27,7 @@ export function HabitCard({ habit, date, logs, streak, blockedBy }: Props) {
   const amount = roundAmount(sum(logs.map((log) => log.amount)))
   const points = sum(logs.map((log) => log.points))
   const earned = sum(logs.map((log) => log.earned))
-  const style = habitStyle(habit.name)
+  const style = habitCover(habit.cover)
   const logging = action.variables?.type === 'log'
 
   function submit(event: FormEvent) {
@@ -36,17 +36,17 @@ export function HabitCard({ habit, date, logs, streak, blockedBy }: Props) {
   }
 
   return (
-    <li className="flex min-w-0 flex-col rounded-3xl border border-line bg-white p-2.5">
+    <li className="flex min-w-0 flex-col rounded-3xl border border-line bg-card p-2.5">
       <div className={`confetti rounded-2xl ${style.tile}`}>
         <img src={style.image} alt="" className="mx-auto h-28 py-2" />
         {amount >= habit.target && (
-          <p className="absolute top-2.5 left-2.5 flex items-center gap-1 rounded-full bg-ink py-1 pr-2.5 pl-2 text-xs font-medium text-white motion-safe:animate-badge">
+          <p className="absolute top-2.5 left-2.5 flex items-center gap-1 rounded-full bg-ink py-1 pr-2.5 pl-2 text-xs font-medium text-on-ink motion-safe:animate-badge">
             <Icon name="check" className="size-3.5" />
             Done
           </p>
         )}
         {points > 0 && (
-          <p className="absolute top-2.5 right-2.5 rounded-full bg-white px-2.5 py-1 text-xs font-medium motion-safe:animate-badge">
+          <p className="absolute top-2.5 right-2.5 rounded-full bg-card px-2.5 py-1 text-xs font-medium motion-safe:animate-badge">
             +<Pop value={points} /> {plural(points, 'pt')}
           </p>
         )}
