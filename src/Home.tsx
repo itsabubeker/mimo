@@ -77,7 +77,7 @@ export function Home({ user }: { user: User }) {
     <div className="mx-auto max-w-[112rem] md:flex md:gap-7 md:p-6">
       {/* A floating bar on phones, an icon rail on anything wider. */}
       <div className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-10 md:sticky md:inset-x-auto md:top-6 md:bottom-auto md:shrink-0 md:space-y-6 md:self-start">
-        <img src="/favicon.svg" alt="Metanoia" className="hidden size-13 md:block" />
+        <img src="/favicon.svg" alt="Mimo" className="hidden size-13 md:block" />
         <nav
           style={{ '--tab': TABS.indexOf(tab) } as CSSProperties}
           className="relative flex rounded-full bg-card p-1.5 ring-1 ring-line shadow-lg md:w-13 md:flex-col md:gap-2 md:shadow-none"

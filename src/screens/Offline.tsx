@@ -25,7 +25,7 @@ export function Offline() {
         <div role="status">
           <h1 className="text-3xl font-medium">You're offline</h1>
           <p className="mt-1 text-sm text-muted">
-            Metanoia needs a connection. It will open when you're back online.
+            Mimo needs a connection. It will open when you're back online.
           </p>
         </div>
       </div>

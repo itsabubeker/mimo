@@ -148,7 +148,7 @@ export async function exportData() {
   const link = document.createElement('a')
   link.href = url
   // en-CA writes dates as 2026-01-05.
-  link.download = `metanoia-${new Date().toLocaleDateString('en-CA')}.json`
+  link.download = `mimo-${new Date().toLocaleDateString('en-CA')}.json`
   link.click()
   // Some browsers start the download after click returns.
   setTimeout(() => URL.revokeObjectURL(url), 10_000)

@@ -1,4 +1,4 @@
-# Metanoia
+# Mimo
 
 A personal habit tracker. Habits earn points, and points buy rewards.
 

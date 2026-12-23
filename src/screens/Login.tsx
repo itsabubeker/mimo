@@ -36,7 +36,7 @@ export function Login({ redirectError }: { redirectError: string | null }) {
           <img src={fox} alt="" className="fox-mat mx-auto w-56" />
         </div>
         <div>
-          <h1 className="text-3xl font-medium">Metanoia</h1>
+          <h1 className="text-3xl font-medium">Mimo</h1>
           <p className="mt-1 text-sm text-muted">Earn points from habits, spend them on rewards.</p>
         </div>
         <Button busy={busy} onClick={signIn} className="w-full">

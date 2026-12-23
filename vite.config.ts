@@ -15,8 +15,8 @@ export default defineConfig({
       // Everything the app needs to open offline, with its font and pictures.
       workbox: { globPatterns: ['**/*.{js,css,html,svg,woff2}'] },
       manifest: {
-        name: 'Metanoia',
-        short_name: 'Metanoia',
+        name: 'Mimo',
+        short_name: 'Mimo',
         description: 'Earn points from habits, spend them on rewards.',
         display: 'standalone',
         background_color: '#faf9ff',
