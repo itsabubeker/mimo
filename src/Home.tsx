@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { type CSSProperties, useState } from 'react'
 import { Icon, type IconName } from './components/Icon'
 import { LoadError } from './components/LoadError'
+import { Toaster } from './components/Toaster'
 import { supabase } from './lib/supabase'
 import { Rewards } from './screens/Rewards'
 import { Settings } from './screens/Settings'
@@ -20,7 +21,7 @@ const TAB_ICONS: Record<(typeof TABS)[number], IconName> = {
 
 // The size and steps must match the tab buttons.
 const DROP =
-  'absolute inset-y-1.5 left-1.5 w-[calc((100%-0.75rem)/4)] translate-x-[calc(var(--tab)*100%)] rounded-full bg-card ease-[cubic-bezier(0.3,0.8,0.3,1)] motion-safe:transition-transform md:inset-y-auto md:top-1.5 md:size-10 md:translate-x-0 md:translate-y-[calc(var(--tab)*3rem)]'
+  'absolute inset-y-1.5 left-1.5 w-[calc((100%-0.75rem)/4)] translate-x-[calc(var(--tab)*100%)] rounded-full bg-ink ease-[cubic-bezier(0.3,0.8,0.3,1)] motion-safe:transition-transform md:inset-y-auto md:top-1.5 md:size-10 md:translate-x-0 md:translate-y-[calc(var(--tab)*3rem)]'
 
 /**
  * Flows to the open tab, set by --tab. A smaller drop trails behind the main one, and
@@ -78,7 +79,7 @@ export function Home({ user }: { user: User }) {
         <img src="/favicon.svg" alt="Metanoia" className="hidden size-13 md:block" />
         <nav
           style={{ '--tab': TABS.indexOf(tab) } as CSSProperties}
-          className="relative flex rounded-full bg-ink p-1.5 shadow-lg md:w-13 md:flex-col md:gap-2 md:shadow-none"
+          className="relative flex rounded-full bg-card p-1.5 ring-1 ring-line shadow-lg md:w-13 md:flex-col md:gap-2 md:shadow-none"
         >
           <LiquidHighlight />
           {TABS.map((option) => (
@@ -88,7 +89,7 @@ export function Home({ user }: { user: User }) {
               onClick={() => setTab(option)}
               aria-current={tab === option ? 'page' : undefined}
               title={option}
-              className={`group relative flex flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-xs transition-colors duration-250 focus-visible:outline-on-ink md:size-10 md:flex-none md:justify-center md:py-0 ${tab === option ? 'text-ink' : 'text-on-ink hover:bg-on-ink/15'}`}
+              className={`group relative flex flex-1 flex-col items-center gap-0.5 rounded-full py-1.5 text-xs transition-colors duration-250 md:size-10 md:flex-none md:justify-center md:py-0 ${tab === option ? 'text-on-ink' : 'text-muted hover:bg-mist hover:text-ink'}`}
             >
               <Icon name={TAB_ICONS[option]} className="size-5 transition-transform motion-safe:group-active:scale-85" />
               <span className="md:sr-only">{option}</span>
@@ -97,7 +98,9 @@ export function Home({ user }: { user: User }) {
         </nav>
       </div>
 
-      <main className="min-w-0 flex-1 p-4 pb-32 md:p-0">
+      <Toaster />
+
+      <main className="min-w-0 flex-1 p-4 max-md:overflow-x-clip pb-32 md:p-0">
         {tab === 'Settings' ? (
           // Sign out works even if setup failed. Everything else waits for it.
           <Settings email={user.email} ready={setup.isSuccess} />

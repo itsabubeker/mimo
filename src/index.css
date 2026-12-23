@@ -144,6 +144,11 @@
     outline: 2px solid var(--color-violet);
     outline-offset: 2px;
   }
+
+  /* The page behind an open modal stays still. */
+  :root:has(dialog:modal) {
+    overflow: hidden;
+  }
 }
 
 /* Adds white confetti between an element's background and its content. */

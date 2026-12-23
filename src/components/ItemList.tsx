@@ -3,6 +3,7 @@ import { type Table, useSaveRow } from '../lib/useSettings'
 import { Button } from './Button'
 import { ErrorNote } from './Field'
 import { Icon } from './Icon'
+import { Modal } from './Modal'
 
 type Item = { id: string; name: string; cover: string | null; archived: boolean }
 
@@ -23,7 +24,7 @@ type Props<T extends Item> = {
 
 const NEW = 'new'
 
-/** Items you can open one at a time to edit, add to and restore from the archive. */
+/** Items you can open one at a time to edit, add to in a modal and restore from the archive. */
 export function ItemList<T extends Item>({
   table,
   title,
@@ -37,7 +38,6 @@ export function ItemList<T extends Item>({
   const [open, setOpen] = useState<string | null>(null)
   const addId = useId()
   const headingId = useId()
-  const newId = useId()
 
   const active = items.filter((item) => !item.archived)
   const archived = items.filter((item) => item.archived)
@@ -58,9 +58,8 @@ export function ItemList<T extends Item>({
         <Button
           id={addId}
           look="secondary"
-          aria-expanded={openId === NEW}
-          aria-controls={openId === NEW ? newId : undefined}
-          onClick={() => setOpen(openId === NEW ? null : NEW)}
+          aria-haspopup="dialog"
+          onClick={() => setOpen(NEW)}
         >
           <Icon name="plus" className="mr-1.5 -ml-1 size-4" />
           Add {noun}
@@ -68,13 +67,9 @@ export function ItemList<T extends Item>({
       </div>
 
       {openId === NEW && (
-        <div
-          id={newId}
-          className="mt-4 rounded-2xl border border-line p-4 motion-safe:animate-enter"
-        >
-          <h3 className="mb-3 font-medium">New {noun}</h3>
+        <Modal title={`New ${noun}`} onClose={closeNew}>
           {editor(null, closeNew)}
-        </div>
+        </Modal>
       )}
 
       {active.length === 0 ? (

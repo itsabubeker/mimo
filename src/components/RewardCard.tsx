@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { plural } from '../lib/format'
 import { rewardCover } from '../lib/covers'
 import { type Reward, useRewardAction } from '../lib/useToday'
+import { Burst } from './Burst'
 import { Button } from './Button'
 
 type Props = {
@@ -13,6 +15,8 @@ type Props = {
 export function RewardCard({ reward, balance, used }: Props) {
   const action = useRewardAction()
   const style = rewardCover(reward.cover)
+  // Counts redeems, so each one plays the burst again. Null when it's not playing.
+  const [burst, setBurst] = useState<number | null>(null)
 
   const left = reward.daily_cap === null ? null : Math.max(reward.daily_cap - used, 0)
   const missing = reward.cost - balance
@@ -43,17 +47,25 @@ export function RewardCard({ reward, balance, used }: Props) {
           </p>
         </div>
 
-        <Button
-          className="self-start"
-          busy={action.isPending}
-          done={action.isSuccess}
-          // While busy, fresh data can arrive before the spinner stops.
-          disabled={!action.isPending && reason !== undefined}
-          onClick={() => action.mutate({ type: 'redeem', rewardId: reward.id })}
-        >
-          Redeem
-          <span className="sr-only"> {reward.name}</span>
-        </Button>
+        <div className="relative self-start">
+          <Button
+            busy={action.isPending}
+            done={action.isSuccess}
+            // While busy, fresh data can arrive before the spinner stops.
+            disabled={!action.isPending && reason !== undefined}
+            onClick={() =>
+              action.mutate(
+                { type: 'redeem', rewardId: reward.id },
+                // Runs when the spinner stops, so the burst comes with the check.
+                { onSuccess: () => setBurst((count) => (count ?? 0) + 1) },
+              )
+            }
+          >
+            Redeem
+            <span className="sr-only"> {reward.name}</span>
+          </Button>
+          {burst !== null && <Burst key={burst} onDone={() => setBurst(null)} />}
+        </div>
 
         {reason && <p className="text-xs text-muted">{reason}</p>}
         {action.isError && (

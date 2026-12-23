@@ -30,6 +30,7 @@ Clean and friendly: white cards with pastel areas and flat illustrations, on a l
 - A habit's or reward's illustration and colors come from the cover picked in Settings, listed in `src/lib/covers.ts`. Without one it gets the default. Covers are SVG files in `src/assets/habits/` and `src/assets/rewards/`. Their ids are stored, so never rename or remove one.
 - Main buttons are black pills and secondary ones are light grey. Use the `Button` component, which also shows loading and success. Keep text small and medium weight.
 - Progress bars are split into sections, like one per block or day (`Meter`).
+- Forms for something new open in a `Modal`. Errors from small icon buttons, like undo, show in a toast (`showToast`), not in the card.
 - Motion is short and only answers an action or a change. Anything that moves uses `motion-safe:`.
 - PCs get the full width with an icon rail. Phones get one column and a floating bar.
 

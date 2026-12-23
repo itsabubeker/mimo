@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from 'react'
 import { isTimeUnit, plural, roundAmount, unitFor } from '../lib/format'
 import { habitCover } from '../lib/covers'
+import { showToast } from '../lib/toast'
 import { type Habit, type Log, type Streak, useLogAction } from '../lib/useToday'
 import { Button } from './Button'
 import { Icon } from './Icon'
@@ -115,7 +116,10 @@ export function HabitCard({ habit, date, logs, streak, blockedBy }: Props) {
               look="secondary"
               busy={action.isPending && !logging}
               disabled={action.isPending && logging}
-              onClick={() => action.mutate({ type: 'undo' })}
+              // Undo is a small icon button, so its errors show in a toast.
+              onClick={() =>
+                action.mutate({ type: 'undo' }, { onError: (error) => showToast(error.message) })
+              }
               aria-label={`Undo the latest ${habit.name} log`}
               title="Undo the latest log"
               className="group ml-auto w-10 shrink-0 px-0 motion-safe:animate-badge"
@@ -131,7 +135,7 @@ export function HabitCard({ habit, date, logs, streak, blockedBy }: Props) {
         {blockedBy && earned === 0 && (
           <p className="text-xs text-muted">Earns no points on a day with {blockedBy}.</p>
         )}
-        {action.isError && (
+        {action.isError && logging && (
           <p role="alert" className="rounded-xl bg-rose px-3 py-2 text-xs motion-safe:animate-enter">
             {action.error.message}
           </p>
