@@ -23,8 +23,12 @@
   --color-rose: #ffe6f2;
   --color-sky: #e6edff;
   --color-mint: #e2f6ec;
-  /* Behind the fox: lime by day, night blue in dark mode, which sets off the fox's orange. */
-  --color-hero: #eef3b4;
+  /* The sky behind the fox, from top to bottom. */
+  --color-sky-top: #c9e6ff;
+  --color-sky-low: #eef8ff;
+  /* The ground. It must match the front hill in scene-grass.svg, or scene-ground-night.svg. */
+  --color-grass: #96d177;
+  --color-grass-low: #7fc061;
 
   /* Progress bars */
   --color-bar-orange: #c96a08;
@@ -108,7 +112,10 @@
     --color-rose: #3c2130;
     --color-sky: #212b46;
     --color-mint: #1b3228;
-    --color-hero: #2c2858;
+    --color-sky-top: #1c1a42;
+    --color-sky-low: #38346c;
+    --color-grass: #233c48;
+    --color-grass-low: #1a2e38;
 
     --color-bar-orange: #ee9440;
     --color-bar-purple: #a689ff;
@@ -168,6 +175,49 @@
     &::before {
       opacity: 0.1;
     }
+  }
+}
+
+/*
+ * The place behind the fox: a sunny meadow by day, a moonlit field in dark mode. The ground
+ * runs on below the element and fades into the card. Add mb-(--fade) to keep content off it.
+ * For grass that carries on instead, use before:mask-none and a relative bg-grass below.
+ */
+@utility fox-scene {
+  --fade: 2rem;
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 calc(-1 * var(--fade));
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      linear-gradient(var(--color-grass), var(--color-grass)) bottom / 100% calc(var(--fade) + 1px) no-repeat,
+      url("./assets/scene-grass.svg") center bottom var(--fade) / auto 3.5rem repeat-x,
+      url("./assets/scene-clouds.svg") left 0.5rem / auto repeat-x,
+      url("./assets/scene-sun.svg") right -1.75rem top -1.75rem / 7.5rem no-repeat,
+      linear-gradient(var(--color-sky-top), var(--color-sky-low));
+    mask: linear-gradient(to top, transparent, #000 calc(var(--fade) + 0.5rem));
+  }
+  @variant dark {
+    &::before {
+      background:
+        linear-gradient(var(--color-grass), var(--color-grass)) bottom / 100% calc(var(--fade) + 1px) no-repeat,
+        url("./assets/scene-ground-night.svg") center bottom var(--fade) / auto 3.5rem repeat-x,
+        url("./assets/scene-moon.svg") right -1.25rem top -1.25rem / 7rem no-repeat,
+        url("./assets/scene-stars.svg") left top / auto repeat,
+        linear-gradient(var(--color-sky-top), var(--color-sky-low));
+    }
+  }
+}
+
+/* For the fox's picture: at night it sits on a mat. */
+@utility fox-mat {
+  @variant dark {
+    background: url("./assets/scene-mat.svg") center / contain no-repeat;
   }
 }
 

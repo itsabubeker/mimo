@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220">
+  <!-- Same viewBox as fox.svg, so it lies right under the fox. -->
+  <path d="M22 190 4 217M218 190l18 27" stroke="#ffe3b8" stroke-width="5" stroke-dasharray="2.5 3"/>
+  <path d="M24 189h192l18 29H6Z" fill="#b8486f"/>
+  <path d="M44 189h12l-10 29H31ZM184 189h12l13 29h-15Z" fill="#ffc97a"/>
+  <path d="M64 189h5l-8 29h-6ZM171 189h5l9 29h-6Z" fill="#ffe3b8"/>
+</svg>

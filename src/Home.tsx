@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { type CSSProperties, useState } from 'react'
 import { Icon, type IconName } from './components/Icon'
 import { LoadError } from './components/LoadError'
+import { OfflineMessage } from './components/OfflineMessage'
 import { Toaster } from './components/Toaster'
 import { supabase } from './lib/supabase'
 import { Rewards } from './screens/Rewards'
@@ -101,6 +102,7 @@ export function Home({ user }: { user: User }) {
       <Toaster />
 
       <main className="min-w-0 flex-1 p-4 max-md:overflow-x-clip pb-32 md:p-0">
+        <OfflineMessage />
         {tab === 'Settings' ? (
           // Sign out works even if setup failed. Everything else waits for it.
           <Settings email={user.email} ready={setup.isSuccess} />

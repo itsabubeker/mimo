@@ -32,8 +32,8 @@ export function Login({ redirectError }: { redirectError: string | null }) {
   return (
     <main className="grid min-h-dvh place-items-center p-6">
       <div className="w-full max-w-sm space-y-6 rounded-4xl border border-line bg-card p-6 text-center">
-        <div className="confetti rounded-3xl bg-linear-to-b from-hero to-card p-4">
-          <img src={fox} alt="" className="mx-auto w-56" />
+        <div className="fox-scene -mx-6 mb-(--fade) -mt-6 rounded-t-[calc(2rem-1px)] p-6 pb-3">
+          <img src={fox} alt="" className="fox-mat mx-auto w-56" />
         </div>
         <div>
           <h1 className="text-3xl font-medium">Metanoia</h1>

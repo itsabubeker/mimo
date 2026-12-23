@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="56" viewBox="0 0 400 56">
+  <!-- Repeats sideways, so both edges must match. -->
+  <path d="M0 20C50 0 110 0 170 14s120 18 160 8c30-8 50-2 70-2v36H0Z" fill="#2c4a5a"/>
+  <path d="M0 32c60-12 120-8 200 0s140 8 200 0v24H0Z" fill="#233c48"/>
+</svg>

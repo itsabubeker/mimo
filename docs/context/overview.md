@@ -24,13 +24,14 @@ All of these numbers are stored in the database.
 
 Clean and friendly: white cards with pastel areas and flat illustrations, on a light page. Colors, the font, animations and the `btn`, `field` and `checkbox` styles are in `src/index.css`.
 
-- The page has a small, pale doodle pattern: sun, wind and clouds by day, moon and stars in dark mode. Pastel areas have white confetti. Text right on the page gets `on-pattern`, a halo that hides the doodles behind it. The fox is the mascot and logo. No butterflies.
+- The page has a small, pale doodle pattern: sun, wind and clouds by day, moon and stars in dark mode. Pastel areas have white confetti. Text right on the page gets `on-pattern`, a halo that hides the doodles behind it. The fox is the mascot and logo. It sits in a scene (`fox-scene` and `fox-mat`): grass, sky, clouds and sun by day, and a mat under the moon and stars in dark mode. On the balance card the grass fills the whole card, with plain `bg-card` boxes on it. On Login and Offline it fades into the card before the title. No butterflies.
 - Text is `ink`, or `muted` for secondary text. Never put colored or light grey text on a pastel.
 - Dark mode follows the device, or the theme picked in Settings, saved on each device. It swaps the color values in `src/index.css`, so use the color names and never `white` or `black`: cards are `bg-card` and text on `bg-ink` is `text-on-ink`.
 - A habit's or reward's illustration and colors come from the cover picked in Settings, listed in `src/lib/covers.ts`. Without one it gets the default. Covers are SVG files in `src/assets/habits/` and `src/assets/rewards/`. Their ids are stored, so never rename or remove one.
 - Main buttons are black pills and secondary ones are light grey. Use the `Button` component, which also shows loading and success. Keep text small and medium weight.
 - Progress bars are split into sections, like one per block or day (`Meter`).
 - Forms for something new open in a `Modal`. Errors from small icon buttons, like undo, show in a toast (`showToast`), not in the card.
+- Offline, a message sits above every screen, and loads and taps wait for the connection. Without a usable session the app shows `Offline` instead of `Login`, because the user may still be signed in.
 - Motion is short and only answers an action or a change. Anything that moves uses `motion-safe:`.
 - PCs get the full width with an icon rail. Phones get one column and a floating bar.
 

@@ -119,18 +119,18 @@ export function Today({ name }: { name?: string }) {
         <div className="contents lg:block lg:space-y-5">
           <BalanceCard balance={data.balance} cap={data.balanceCap}>
             {lost > 0 && (
-              <p role="status" className="mt-3 rounded-xl bg-peach px-3 py-2 text-xs motion-safe:animate-enter">
+              <p role="status" className="mt-3 rounded-xl bg-card px-3 py-2 text-xs motion-safe:animate-enter">
                 {lost} {plural(lost, 'point')} lost because your balance was full.
               </p>
             )}
             <dl className="mt-4 grid grid-cols-2 gap-2.5">
-              <div className="rounded-2xl bg-mist px-4 py-3">
+              <div className="rounded-2xl bg-card px-4 py-3">
                 <dt className="text-xs text-muted">Earned</dt>
                 <dd className="text-xl font-medium">
                   <Pop value={points} />
                 </dd>
               </div>
-              <div className="rounded-2xl bg-mist px-4 py-3">
+              <div className="rounded-2xl bg-card px-4 py-3">
                 <dt className="text-xs text-muted">Habits done</dt>
                 <dd className="text-xl font-medium">
                   <Pop value={done} /> / {data.habits.length}
